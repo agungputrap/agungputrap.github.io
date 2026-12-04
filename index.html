@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#14162a" />
+  <meta name="theme-color" content="#0e1016" />
 
   <title>Agung Putra Pasaribu — Full Stack Developer &amp; Solution Architect</title>
   <meta name="description"
@@ -29,9 +29,13 @@
   <meta name="twitter:image" content="https://agungputrap.github.io/assets/og-image.png" />
 
   <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
-  <link rel="preload" href="assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/retro.css" />
+  <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/site.css" />
+
+  <script>
+    document.documentElement.classList.add('js');
+  </script>
 
   <script type="application/ld+json">
   {
@@ -58,12 +62,12 @@
 
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="wrap topbar__in">
       <a class="brand" href="#hero" aria-label="AP — Agung Putra Pasaribu, back to top">AP</a>
       <span class="topbar__path" aria-hidden="true">~/agungputrap</span>
-      <button class="sound" id="sound-toggle" type="button" aria-pressed="true">AUDIO: ON</button>
     </div>
   </header>
 
@@ -74,7 +78,7 @@
         <div class="hero" id="hero">
           <div class="hero__in">
             <div class="portrait">
-              <img src="assets/me.jpg" alt="Portrait of Agung Putra Pasaribu" width="124" height="124" />
+              <img src="assets/me.jpg" alt="Portrait of Agung Putra Pasaribu" width="92" height="92" />
             </div>
 
             <h1 class="hero__name">Agung Putra Pasaribu</h1>
@@ -89,68 +93,62 @@
 
             <div class="cta-row">
               <a class="btn btn--primary" href="mailto:agung.putra.pasaribu@gmail.com">Email</a>
-              <a class="btn btn--success" href="https://github.com/agungputrap" target="_blank"
-                rel="noopener">GitHub</a>
-              <a class="btn btn--gold" href="https://linkedin.com/in/agungpp" target="_blank"
+              <a class="btn btn--ghost" href="https://github.com/agungputrap" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn--ghost" href="https://linkedin.com/in/agungpp" target="_blank"
                 rel="noopener">LinkedIn</a>
             </div>
           </div>
 
-          <div class="hero__mock" aria-hidden="true">
-            <div class="mock__bar">
-              <span class="window__dots"><i></i><i></i><i></i></span>
-              <span class="mock__file">mootrack.ts</span>
+          <section class="term" id="term" aria-labelledby="term-title">
+            <div class="term__bar">
+              <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="term__title" id="term-title">agung@portfolio — zsh</span>
             </div>
-            <div class="mock__body">
-              <p class="mock__ln"><span class="tk-dim">// herd event recorder</span></p>
-              <p class="mock__ln"><span class="tk-kw">type</span> <span class="tk-tn">Repro</span> <span
-                  class="tk-dim">=</span> <span class="tk-str">'FRESH'</span> <span class="tk-dim">|</span> <span
-                  class="tk-str">'IB'</span> <span class="tk-dim">|</span> <span class="tk-str">'BRED'</span> <span
-                  class="tk-dim">|</span> <span class="tk-str">'DRY'</span><span class="tk-dim">;</span></p>
-              <p class="mock__ln"><span class="tk-kw">export</span> <span class="tk-kw">async</span> <span
-                  class="tk-kw">function</span> <span class="tk-fn">recordMilk</span><span class="tk-dim">(</span><span
-                  class="tk-tn">input</span><span class="tk-dim">)</span> <span class="tk-dim">{</span></p>
-              <p class="mock__ln mock__ln--in"><span class="tk-kw">const</span> <span class="tk-tn">herd</span> <span
-                  class="tk-dim">=</span> <span class="tk-kw">await</span> <span class="tk-fn">getHerd</span><span
-                  class="tk-dim">(</span><span class="tk-tn">input</span><span class="tk-dim">.</span><span
-                  class="tk-tn">herdId</span><span class="tk-dim">);</span></p>
-              <p class="mock__ln mock__ln--in"><span class="tk-kw">return</span> <span class="tk-tn">herd</span><span
-                  class="tk-dim">.</span><span class="tk-fn">record</span><span class="tk-dim">({</span></p>
-              <p class="mock__ln mock__ln--in2"><span class="tk-tn">cow</span><span class="tk-dim">:</span> <span
-                  class="tk-tn">input</span><span class="tk-dim">.</span><span class="tk-tn">cowId</span><span
-                  class="tk-dim">,</span></p>
-              <p class="mock__ln mock__ln--in2"><span class="tk-tn">litres</span><span class="tk-dim">:</span> <span
-                  class="tk-num">12.4</span><span class="tk-dim">,</span></p>
-              <p class="mock__ln mock__ln--in"><span class="tk-dim">});</span></p>
-              <p class="mock__ln"><span class="tk-dim">}</span></p>
-              <p class="mock__caret" aria-hidden="true"></p>
+
+            <div class="term__out" id="term-out" role="log" aria-live="polite" aria-atomic="false">
+              <p class="term__line term__line--dim">Type <b>help</b> for the list of commands.</p>
             </div>
-          </div>
+
+            <form class="term__prompt" id="term-form" autocomplete="off" hidden>
+              <label class="sr-only" for="term-input">Terminal input</label>
+              <span class="term__ps1" aria-hidden="true">agung@portfolio:~$</span>
+              <input class="term__input" id="term-input" type="text" name="cmd" autocomplete="off"
+                autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"
+                aria-label="Terminal input" />
+            </form>
+
+            <noscript>
+              <p class="term__line term__line--dim" style="padding: 0 14px 14px;">
+                The terminal needs JavaScript. Every section is available below.
+              </p>
+            </noscript>
+          </section>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="portfolio-title">
+    <section class="section" id="portfolio" aria-labelledby="portfolio-title">
       <div class="wrap">
-        <div class="section__head">
-          <span class="section__num" aria-hidden="true">01 &middot;</span>
+        <div class="section__head reveal">
+          <span class="section__num" aria-hidden="true">01</span>
           <h2 class="section__title" id="portfolio-title">Featured Portfolio</h2>
           <span class="section__rule" aria-hidden="true"></span>
           <span class="section__path" aria-hidden="true">~/portfolio</span>
         </div>
 
         <div class="stack">
-          <article class="panel window window--gutter">
+          <article class="panel window window--gutter reveal">
             <div class="window__bar">
               <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="window__title">mootrack.tsx</span>
+              <span class="window__title">mootrack</span>
               <span class="badge window__badge">SaaS &middot; Agritech</span>
             </div>
 
             <div class="window__body">
               <div class="card__top">
-                <h3 class="card__title">MooTrack</h3>
-                <a class="btn btn--primary" href="https://mootrack.live" target="_blank" rel="noopener">
+                <h3 class="card__title"><a href="https://mootrack.live" target="_blank"
+                    rel="noopener">MooTrack</a></h3>
+                <a class="btn btn--ghost" href="https://mootrack.live" target="_blank" rel="noopener">
                   Visit Site
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -192,32 +190,37 @@
 
               <div class="shot-grid">
                 <figure class="shot">
-                  <img src="assets/mootrack/hero-desktop.webp" width="1440" height="900" loading="lazy"
-                    decoding="async"
-                    alt="MooTrack landing page shown on desktop, with the product headline and a phone preview of the dashboard." />
+                  <div class="shot__frame">
+                    <img src="assets/mootrack/hero-desktop.webp" width="1440" height="900" loading="lazy"
+                      decoding="async"
+                      alt="MooTrack landing page shown on desktop, with the product headline and a phone preview of the dashboard." />
+                  </div>
                   <figcaption>Landing page</figcaption>
                 </figure>
                 <figure class="shot">
-                  <img src="assets/mootrack/dashboard.webp" width="700" height="1218" loading="lazy"
-                    decoding="async"
-                    alt="MooTrack dashboard on a phone listing cows that need attention, with actions to record insemination and pregnancy checks." />
+                  <div class="shot__frame">
+                    <img src="assets/mootrack/dashboard.webp" width="700" height="1218" loading="lazy"
+                      decoding="async"
+                      alt="MooTrack dashboard on a phone listing cows that need attention, with actions to record insemination and pregnancy checks." />
+                  </div>
                   <figcaption>Herd dashboard</figcaption>
                 </figure>
               </div>
             </div>
           </article>
 
-          <article class="panel window window--gutter">
+          <article class="panel window window--gutter reveal">
             <div class="window__bar">
               <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="window__title">seatrax.sol</span>
+              <span class="window__title">seatrax</span>
               <span class="badge window__badge">Blockchain &amp; Trade Finance</span>
             </div>
 
             <div class="window__body">
               <div class="card__top">
-                <h3 class="card__title">SEATrax</h3>
-                <a class="btn btn--primary" href="https://seatrax.netlify.app" target="_blank" rel="noopener">
+                <h3 class="card__title"><a href="https://seatrax.netlify.app" target="_blank"
+                    rel="noopener">SEATrax</a></h3>
+                <a class="btn btn--ghost" href="https://seatrax.netlify.app" target="_blank" rel="noopener">
                   Visit App
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -245,17 +248,18 @@
             </div>
           </article>
 
-          <article class="panel window window--gutter">
+          <article class="panel window window--gutter reveal">
             <div class="window__bar">
               <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="window__title">sip.java</span>
+              <span class="window__title">sip</span>
               <span class="badge window__badge">Inventory &amp; MRP System</span>
             </div>
 
             <div class="window__body">
               <div class="card__top">
-                <h3 class="card__title">Digitalisasi SIP</h3>
-                <a class="btn btn--primary" href="https://sip-pt.id/" target="_blank" rel="noopener">
+                <h3 class="card__title"><a href="https://sip-pt.id/" target="_blank" rel="noopener">Digitalisasi
+                    SIP</a></h3>
+                <a class="btn btn--ghost" href="https://sip-pt.id/" target="_blank" rel="noopener">
                   Visit Site
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -284,17 +288,17 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="experience-title">
+    <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="wrap">
-        <div class="section__head">
-          <span class="section__num" aria-hidden="true">02 &middot;</span>
+        <div class="section__head reveal">
+          <span class="section__num" aria-hidden="true">02</span>
           <h2 class="section__title" id="experience-title">Experience</h2>
           <span class="section__rule" aria-hidden="true"></span>
           <span class="section__path" aria-hidden="true">~/experience</span>
         </div>
 
         <div class="stack">
-          <article class="panel quest">
+          <article class="panel quest reveal">
             <div>
               <span class="commit" aria-hidden="true">c0ffe41</span>
               <span class="level">Feb 2019 &ndash; Present</span>
@@ -311,7 +315,7 @@
             </div>
           </article>
 
-          <article class="panel quest">
+          <article class="panel quest reveal">
             <div>
               <span class="commit" aria-hidden="true">a91d2b7</span>
               <span class="level">2022 &ndash; 2024</span>
@@ -327,7 +331,7 @@
             </div>
           </article>
 
-          <article class="panel quest">
+          <article class="panel quest reveal">
             <div>
               <span class="commit" aria-hidden="true">7f3e0c9</span>
               <span class="level">2016 &ndash; 2019</span>
@@ -344,7 +348,7 @@
             </div>
           </article>
 
-          <article class="panel quest">
+          <article class="panel quest reveal">
             <div>
               <span class="commit" aria-hidden="true">2b8ad14</span>
               <span class="level">2015 &ndash; 2016</span>
@@ -363,40 +367,40 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="skills-title">
+    <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="wrap">
-        <div class="section__head">
-          <span class="section__num" aria-hidden="true">03 &middot;</span>
+        <div class="section__head reveal">
+          <span class="section__num" aria-hidden="true">03</span>
           <h2 class="section__title" id="skills-title">Skills &amp; Technologies</h2>
           <span class="section__rule" aria-hidden="true"></span>
           <span class="section__path" aria-hidden="true">~/stack</span>
         </div>
 
-        <ul class="skills">
-          <li class="skill"><img src="assets/icons/java.svg" alt="" width="20" height="20" decoding="async" /> Java</li>
-          <li class="skill"><img src="assets/icons/go.svg" alt="" width="20" height="20" decoding="async" /> Go</li>
-          <li class="skill"><img src="assets/icons/php.svg" alt="" width="20" height="20" decoding="async" /> PHP</li>
-          <li class="skill"><img src="assets/icons/react.svg" alt="" width="20" height="20" decoding="async" /> React</li>
-          <li class="skill"><img src="assets/icons/vuejs.svg" alt="" width="20" height="20" decoding="async" /> Vue</li>
-          <li class="skill"><img src="assets/icons/mysql.svg" alt="" width="20" height="20" decoding="async" /> MySQL</li>
-          <li class="skill"><img src="assets/icons/postgresql.svg" alt="" width="20" height="20"
+        <ul class="skills reveal">
+          <li class="skill"><img src="assets/icons/java.svg" alt="" width="18" height="18" decoding="async" /> Java</li>
+          <li class="skill"><img src="assets/icons/go.svg" alt="" width="18" height="18" decoding="async" /> Go</li>
+          <li class="skill"><img src="assets/icons/php.svg" alt="" width="18" height="18" decoding="async" /> PHP</li>
+          <li class="skill"><img src="assets/icons/react.svg" alt="" width="18" height="18" decoding="async" /> React</li>
+          <li class="skill"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" decoding="async" /> Vue</li>
+          <li class="skill"><img src="assets/icons/mysql.svg" alt="" width="18" height="18" decoding="async" /> MySQL</li>
+          <li class="skill"><img src="assets/icons/postgresql.svg" alt="" width="18" height="18"
               decoding="async" /> PostgreSQL</li>
-          <li class="skill"><img src="assets/icons/redis.svg" alt="" width="20" height="20" decoding="async" /> Redis</li>
-          <li class="skill"><img src="assets/icons/docker.svg" alt="" width="20" height="20" decoding="async" /> Docker</li>
+          <li class="skill"><img src="assets/icons/redis.svg" alt="" width="18" height="18" decoding="async" /> Redis</li>
+          <li class="skill"><img src="assets/icons/docker.svg" alt="" width="18" height="18" decoding="async" /> Docker</li>
         </ul>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="education-title">
+    <section class="section" id="education" aria-labelledby="education-title">
       <div class="wrap">
-        <div class="section__head">
-          <span class="section__num" aria-hidden="true">04 &middot;</span>
+        <div class="section__head reveal">
+          <span class="section__num" aria-hidden="true">04</span>
           <h2 class="section__title" id="education-title">Education</h2>
           <span class="section__rule" aria-hidden="true"></span>
           <span class="section__path" aria-hidden="true">~/education</span>
         </div>
 
-        <div class="panel edu">
+        <div class="panel edu reveal">
           <div>
             <h3 class="edu__school">Universitas Indonesia</h3>
             <p class="edu__degree">Bachelor of Computer Science</p>
@@ -415,7 +419,8 @@
   </main>
 
   <script type="module" src="assets/js/workspace.js"></script>
-  <script type="module" src="assets/js/ui.js"></script>
+  <script type="module" src="assets/js/terminal.js"></script>
+  <script type="module" src="assets/js/site.js"></script>
 </body>
 
 </html>
