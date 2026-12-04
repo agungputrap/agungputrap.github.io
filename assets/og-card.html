@@ -44,50 +44,85 @@
       place-items: center;
       background-color: #0a0b16;
       background-image:
-        radial-gradient(circle, rgba(255, 242, 200, 0.55) 1.5px, transparent 2px),
-        radial-gradient(circle, rgba(65, 166, 246, 0.45) 1.5px, transparent 2px),
-        radial-gradient(circle, rgba(127, 227, 160, 0.35) 1.5px, transparent 2px);
-      background-size: 190px 150px, 270px 230px, 330px 310px;
-      background-position: 24px 34px, 96px 118px, 168px 64px;
+        radial-gradient(ellipse at 78% 40%, rgba(65, 166, 246, 0.16), transparent 58%),
+        radial-gradient(ellipse at 10% 6%, rgba(255, 201, 120, 0.07), transparent 55%),
+        linear-gradient(180deg, #0d0f1e 0%, #0a0b16 100%);
       font-family: 'Silkscreen', ui-monospace, monospace;
       color: #d9dcf2;
     }
 
-    .card {
+    .window {
       position: relative;
       width: 1080px;
-      padding: 64px 72px;
       background: #1d2140;
       border: 4px solid #0a0b16;
       box-shadow: 10px 10px 0 #0a0b16, inset 4px 4px 0 rgba(255, 255, 255, 0.1), inset -4px -4px 0 rgba(0, 0, 0, 0.35);
+      overflow: hidden;
     }
 
-    .kicker {
-      display: inline-block;
-      padding: 7px 11px;
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      background: #171a33;
+      border-bottom: 4px solid #0a0b16;
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 7px;
+    }
+
+    .dots i {
+      width: 13px;
+      height: 13px;
+      background: #ff5c5c;
+    }
+
+    .dots i:nth-child(2) {
+      background: #f9c333;
+    }
+
+    .dots i:nth-child(3) {
+      background: #7fe3a0;
+    }
+
+    .file {
+      flex: 1;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 17px;
+      color: #8b91b4;
+    }
+
+    .badge {
+      padding: 8px 13px;
       font-family: 'Press Start 2P', monospace;
       font-size: 11px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: #0a0b16;
-      background: #f9c333;
+      background: #c86bd8;
       border: 3px solid #0a0b16;
       box-shadow: 3px 3px 0 #0a0b16;
-      margin-bottom: 34px;
+    }
+
+    .body {
+      padding: 44px 52px 48px;
     }
 
     h1 {
-      margin: 0 0 26px;
+      margin: 0 0 18px;
       font-family: 'Press Start 2P', monospace;
-      font-size: 40px;
-      line-height: 1.55;
+      font-size: 38px;
+      line-height: 1.5;
       color: #fff2c8;
-      text-shadow: 6px 6px 0 #0a0b16;
+      text-shadow: 5px 5px 0 #0a0b16;
     }
 
     .role {
-      margin: 0 0 34px;
-      font-size: 25px;
-      line-height: 1.5;
+      margin: 0 0 26px;
+      font-size: 22px;
+      line-height: 1.4;
       color: #41a6f6;
       font-weight: 700;
     }
@@ -95,42 +130,80 @@
     .tech {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 36px;
+      gap: 11px;
+      margin-bottom: 26px;
     }
 
     .tech span {
-      padding: 8px 14px;
-      font-size: 17px;
+      padding: 9px 14px;
+      font-size: 16px;
       color: #d9dcf2;
       border: 3px solid #0a0b16;
       background: #262b52;
       box-shadow: 3px 3px 0 #0a0b16, inset 2px 2px 0 rgba(255, 255, 255, 0.1);
     }
 
+    .stats {
+      display: flex;
+      gap: 12px;
+    }
+
+    .stat {
+      flex: 1;
+      padding: 13px 16px;
+      background: #12142a;
+      border: 2px solid #0a0b16;
+      box-shadow: 3px 3px 0 #0a0b16;
+    }
+
+    .stat b {
+      display: block;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #7fe3a0;
+      font-weight: 400;
+    }
+
+    .stat span {
+      font-size: 14px;
+      color: #a3a9c9;
+    }
+
     .url {
-      margin: 0;
+      margin: 26px 0 0;
       font-family: 'Press Start 2P', monospace;
       font-size: 13px;
       letter-spacing: 0.06em;
-      color: #7fe3a0;
+      color: #f9c333;
     }
   </style>
 </head>
 
 <body>
-  <div class="card">
-    <span class="kicker">PLAYER 1</span>
-    <h1>Agung Putra<br />Pasaribu</h1>
-    <p class="role">Full Stack Developer<br />Solution Architect</p>
-    <div class="tech">
-      <span>10+ years</span>
-      <span>Java</span>
-      <span>Go</span>
-      <span>PHP</span>
-      <span>Solution Architecture</span>
+  <div class="window">
+    <div class="bar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="file">agungputrap — portfolio</span>
+      <span class="badge">PLAYER 1</span>
     </div>
-    <p class="url">agungputrap.github.io</p>
+    <div class="body">
+      <h1>Agung Putra<br />Pasaribu</h1>
+      <p class="role">Full Stack Developer &nbsp;&middot;&nbsp; Solution Architect</p>
+      <div class="tech">
+        <span>10+ years</span>
+        <span>Java</span>
+        <span>Go</span>
+        <span>PHP</span>
+        <span>React</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>Java / Go / PHP</b><span>backend systems</span></div>
+        <div class="stat"><b>SEATrax</b><span>trade finance on Lisk</span></div>
+        <div class="stat"><b>MooTrack</b><span>dairy herd platform</span></div>
+      </div>
+      <p class="url">agungputrap.github.io</p>
+    </div>
   </div>
 </body>
 

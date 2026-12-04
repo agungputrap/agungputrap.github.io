@@ -1,69 +1,13 @@
-import { createMusic } from './music.js';
-
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const yearElement = document.getElementById('year');
 if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
-const BOOT_KEY = 'ap.boot';
 const SOUND_KEY = 'ap.sound';
 const INTERACTIVE = 'a[href], button';
 
-function readSession(key) {
-  try {
-    return sessionStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function writeSession(key, value) {
-  try {
-    sessionStorage.setItem(key, value);
-  } catch {
-    /* storage unavailable, boot screen still shows once per load */
-  }
-}
-
-function showBootScreen() {
-  if (reducedMotion.matches || readSession(BOOT_KEY)) return;
-  writeSession(BOOT_KEY, '1');
-
-  const overlay = document.createElement('div');
-  overlay.className = 'boot';
-  overlay.setAttribute('aria-hidden', 'true');
-  overlay.innerHTML = '<p class="boot__text">PRESS START<span class="boot__cursor"></span></p>';
-  document.body.appendChild(overlay);
-
-  let finished = false;
-  let timer = 0;
-
-  function finish() {
-    if (finished) return;
-    finished = true;
-    clearTimeout(timer);
-    document.removeEventListener('keydown', onKey, true);
-    document.removeEventListener('pointerdown', finish, true);
-    overlay.classList.add('is-leaving');
-    setTimeout(() => overlay.remove(), 220);
-  }
-
-  function onKey(event) {
-    if (event.key === 'Enter' || event.key === ' ' || event.key === 'Escape') finish();
-  }
-
-  document.addEventListener('keydown', onKey, true);
-  document.addEventListener('pointerdown', finish, true);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) finish();
-  }, { once: true });
-
-  timer = setTimeout(finish, 1200);
-}
-
 const soundToggle = document.getElementById('sound-toggle');
 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-const music = createMusic();
 
 let soundEnabled = (() => {
   try {
@@ -92,7 +36,7 @@ function ensureContext() {
 }
 
 function blip(frequency, duration, delay = 0) {
-  if (!soundEnabled || !audioUnlocked) return;
+  if (!soundEnabled || !audioUnlocked || reducedMotion.matches) return;
   const context = ensureContext();
   if (!context) return;
 
@@ -103,7 +47,7 @@ function blip(frequency, duration, delay = 0) {
   oscillator.type = 'square';
   oscillator.frequency.setValueAtTime(frequency, start);
   gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.exponentialRampToValueAtTime(0.04, start + 0.005);
+  gain.gain.exponentialRampToValueAtTime(0.03, start + 0.005);
   gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
 
   oscillator.connect(gain);
@@ -115,9 +59,6 @@ function blip(frequency, duration, delay = 0) {
 function unlockAudio() {
   if (audioUnlocked) return;
   audioUnlocked = true;
-  if (!soundEnabled) return;
-  const context = ensureContext();
-  if (context) music.start(context);
 }
 
 if (soundToggle) {
@@ -136,14 +77,9 @@ if (soundToggle) {
       /* preference not persisted */
     }
     renderToggle();
-
     if (soundEnabled) {
       audioUnlocked = true;
-      const context = ensureContext();
-      if (context) music.start(context);
       blip(330, 0.08);
-    } else {
-      music.stop();
     }
   });
 }
@@ -165,13 +101,3 @@ document.addEventListener('click', (event) => {
   blip(660, 0.05);
   blip(990, 0.09, 0.05);
 });
-
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    music.stop();
-  } else if (soundEnabled && audioUnlocked) {
-    music.start(audioContext);
-  }
-});
-
-showBootScreen();

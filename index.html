@@ -62,6 +62,7 @@
   <header class="topbar">
     <div class="wrap topbar__in">
       <a class="brand" href="#hero" aria-label="AP — Agung Putra Pasaribu, back to top">AP</a>
+      <span class="topbar__path" aria-hidden="true">~/agungputrap</span>
       <button class="sound" id="sound-toggle" type="button" aria-pressed="true">AUDIO: ON</button>
     </div>
   </header>
@@ -74,7 +75,6 @@
           <div class="hero__in">
             <div class="portrait">
               <img src="assets/me.jpg" alt="Portrait of Agung Putra Pasaribu" width="124" height="124" />
-              <span class="portrait__plate" aria-hidden="true">PLAYER 1</span>
             </div>
 
             <h1 class="hero__name">Agung Putra Pasaribu</h1>
@@ -83,7 +83,8 @@
             <p class="hero__copy">
               Software Engineer with <strong>10+ years</strong> of experience engineering scalable solutions with
               <strong>Java</strong>, <strong>Go</strong>, and <strong>PHP</strong>.
-              Currently modernizing government operations at the Ministry of Communications and Digital Affairs.
+              Currently modernizing government operations at the Ministry of Communications and Digital Affairs,
+              and shipping <strong>MooTrack</strong>, a dairy-farm management platform for Indonesian producers.
             </p>
 
             <div class="cta-row">
@@ -92,6 +93,37 @@
                 rel="noopener">GitHub</a>
               <a class="btn btn--gold" href="https://linkedin.com/in/agungpp" target="_blank"
                 rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+
+          <div class="hero__mock" aria-hidden="true">
+            <div class="mock__bar">
+              <span class="window__dots"><i></i><i></i><i></i></span>
+              <span class="mock__file">mootrack.ts</span>
+            </div>
+            <div class="mock__body">
+              <p class="mock__ln"><span class="tk-dim">// herd event recorder</span></p>
+              <p class="mock__ln"><span class="tk-kw">type</span> <span class="tk-tn">Repro</span> <span
+                  class="tk-dim">=</span> <span class="tk-str">'FRESH'</span> <span class="tk-dim">|</span> <span
+                  class="tk-str">'IB'</span> <span class="tk-dim">|</span> <span class="tk-str">'BRED'</span> <span
+                  class="tk-dim">|</span> <span class="tk-str">'DRY'</span><span class="tk-dim">;</span></p>
+              <p class="mock__ln"><span class="tk-kw">export</span> <span class="tk-kw">async</span> <span
+                  class="tk-kw">function</span> <span class="tk-fn">recordMilk</span><span class="tk-dim">(</span><span
+                  class="tk-tn">input</span><span class="tk-dim">)</span> <span class="tk-dim">{</span></p>
+              <p class="mock__ln mock__ln--in"><span class="tk-kw">const</span> <span class="tk-tn">herd</span> <span
+                  class="tk-dim">=</span> <span class="tk-kw">await</span> <span class="tk-fn">getHerd</span><span
+                  class="tk-dim">(</span><span class="tk-tn">input</span><span class="tk-dim">.</span><span
+                  class="tk-tn">herdId</span><span class="tk-dim">);</span></p>
+              <p class="mock__ln mock__ln--in"><span class="tk-kw">return</span> <span class="tk-tn">herd</span><span
+                  class="tk-dim">.</span><span class="tk-fn">record</span><span class="tk-dim">({</span></p>
+              <p class="mock__ln mock__ln--in2"><span class="tk-tn">cow</span><span class="tk-dim">:</span> <span
+                  class="tk-tn">input</span><span class="tk-dim">.</span><span class="tk-tn">cowId</span><span
+                  class="tk-dim">,</span></p>
+              <p class="mock__ln mock__ln--in2"><span class="tk-tn">litres</span><span class="tk-dim">:</span> <span
+                  class="tk-num">12.4</span><span class="tk-dim">,</span></p>
+              <p class="mock__ln mock__ln--in"><span class="tk-dim">});</span></p>
+              <p class="mock__ln"><span class="tk-dim">}</span></p>
+              <p class="mock__caret" aria-hidden="true"></p>
             </div>
           </div>
         </div>
@@ -104,71 +136,149 @@
           <span class="section__num" aria-hidden="true">01 &middot;</span>
           <h2 class="section__title" id="portfolio-title">Featured Portfolio</h2>
           <span class="section__rule" aria-hidden="true"></span>
+          <span class="section__path" aria-hidden="true">~/portfolio</span>
         </div>
 
         <div class="stack">
-          <article class="panel card">
-            <div class="card__top">
-              <div>
-                <span class="badge">Blockchain &amp; Trade Finance</span>
-                <h3 class="card__title">SEATrax</h3>
-              </div>
-              <a class="btn btn--primary" href="https://seatrax.netlify.app" target="_blank" rel="noopener">
-                Visit App
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
-                  stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
+          <article class="panel window window--gutter">
+            <div class="window__bar">
+              <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window__title">mootrack.tsx</span>
+              <span class="badge window__badge">SaaS &middot; Agritech</span>
             </div>
 
-            <p class="card__body">
-              SEATrax is a blockchain-based trade finance platform developed with <strong>Next.js 15</strong> and
-              <strong>Solidity</strong> on the <strong>Lisk Layer 2 (Devnet)</strong>. It enables exporters to
-              tokenize shipping invoices as NFTs to access decentralized funding pools, bridging the gap between
-              traditional trade finance and DeFi.
-            </p>
+            <div class="window__body">
+              <div class="card__top">
+                <h3 class="card__title">MooTrack</h3>
+                <a class="btn btn--primary" href="https://mootrack.live" target="_blank" rel="noopener">
+                  Visit Site
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
 
-            <ul class="list">
-              <li class="is-award"><strong>2nd Place</strong> at BlockDevId's Kelas Rutin Batch IV</li>
-              <li class="is-award"><strong>3rd Place</strong> in <a
-                  href="https://lisk-builders-challenge-3.devfolio.co/projects?prizes=74df6f9a7bba461a9e079b97f10ba019&amp;show_winners=true"
-                  target="_blank" rel="noopener">Lisk Builder Challenge 2026</a></li>
-              <li class="is-check">Real-World Asset (RWA) Tokenization using NFTs</li>
-              <li class="is-check">Built with Next.js 15, Solidity, and Lisk Layer 2 (Devnet)</li>
-            </ul>
+              <p class="card__body">
+                MooTrack is a dairy-herd management platform for Indonesian farmers that I designed and built end to
+                end. Producers record reproduction and health events, log daily milk yield, and get automatic reminders
+                for insemination, pregnancy checks, drying-off, and calving.
+              </p>
+
+              <div class="stat-row">
+                <div class="stat">
+                  <strong>500+</strong>
+                  <span>cattle tracked</span>
+                </div>
+                <div class="stat">
+                  <strong>1,000+</strong>
+                  <span>events recorded</span>
+                </div>
+                <div class="stat">
+                  <strong>10,000+</strong>
+                  <span>litres of milk logged</span>
+                </div>
+              </div>
+              <p class="stat-note">Live counters published on mootrack.live</p>
+
+              <ul class="list">
+                <li class="is-check">React and TypeScript web platform with TanStack Query, CSV reporting, and
+                  multi-tenant plans</li>
+                <li class="is-check">Android app with offline-first storage that syncs when connectivity returns</li>
+                <li class="is-check">Domain automation for DIM, DCC, DOPEN, and XBRED, plus breeding analytics</li>
+                <li class="is-check">Live in production from a free Starter tier up to Pro (500 head, 10 users)</li>
+              </ul>
+
+              <div class="shot-grid">
+                <figure class="shot">
+                  <img src="assets/mootrack/hero-desktop.webp" width="1440" height="900" loading="lazy"
+                    decoding="async"
+                    alt="MooTrack landing page shown on desktop, with the product headline and a phone preview of the dashboard." />
+                  <figcaption>Landing page</figcaption>
+                </figure>
+                <figure class="shot">
+                  <img src="assets/mootrack/dashboard.webp" width="700" height="1218" loading="lazy"
+                    decoding="async"
+                    alt="MooTrack dashboard on a phone listing cows that need attention, with actions to record insemination and pregnancy checks." />
+                  <figcaption>Herd dashboard</figcaption>
+                </figure>
+              </div>
+            </div>
           </article>
 
-          <article class="panel card">
-            <div class="card__top">
-              <div>
-                <span class="badge">Inventory &amp; MRP System</span>
-                <h3 class="card__title">Digitalisasi SIP</h3>
-              </div>
-              <a class="btn btn--primary" href="https://sip-pt.id/" target="_blank" rel="noopener">
-                Visit Site
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
-                  stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
+          <article class="panel window window--gutter">
+            <div class="window__bar">
+              <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window__title">seatrax.sol</span>
+              <span class="badge window__badge">Blockchain &amp; Trade Finance</span>
             </div>
 
-            <p class="card__body">
-              I developed backend solutions for a large-scale Enterprise Resource Planning (ERP) system designed to
-              digitize inventory and supply chain logistics. My primary responsibility was engineering complex,
-              multi-stage approval workflows for Material Requests, Purchase Orders, and Delivery Orders, ensuring
-              seamless state transitions and data integrity.
-            </p>
+            <div class="window__body">
+              <div class="card__top">
+                <h3 class="card__title">SEATrax</h3>
+                <a class="btn btn--primary" href="https://seatrax.netlify.app" target="_blank" rel="noopener">
+                  Visit App
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
 
-            <ul class="list">
-              <li class="is-check">Engineering complex approval workflows for Material Requests &amp; POs</li>
-              <li class="is-check">Optimizing database query performance for real-time dashboards</li>
-              <li class="is-check">Building asynchronous reporting modules for heavy data exports</li>
-              <li class="is-check">Implementing robust audit logging for compliance</li>
-            </ul>
+              <p class="card__body">
+                SEATrax is a blockchain-based trade finance platform developed with <strong>Next.js 15</strong> and
+                <strong>Solidity</strong> on the <strong>Lisk Layer 2 (Devnet)</strong>. It enables exporters to
+                tokenize shipping invoices as NFTs to access decentralized funding pools, bridging the gap between
+                traditional trade finance and DeFi.
+              </p>
+
+              <ul class="list">
+                <li class="is-award"><strong>2nd Place</strong> at BlockDevId's Kelas Rutin Batch IV</li>
+                <li class="is-award"><strong>3rd Place</strong> in <a
+                    href="https://lisk-builders-challenge-3.devfolio.co/projects?prizes=74df6f9a7bba461a9e079b97f10ba019&amp;show_winners=true"
+                    target="_blank" rel="noopener">Lisk Builder Challenge 2026</a></li>
+                <li class="is-check">Real-World Asset (RWA) Tokenization using NFTs</li>
+                <li class="is-check">Built with Next.js 15, Solidity, and Lisk Layer 2 (Devnet)</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="panel window window--gutter">
+            <div class="window__bar">
+              <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window__title">sip.java</span>
+              <span class="badge window__badge">Inventory &amp; MRP System</span>
+            </div>
+
+            <div class="window__body">
+              <div class="card__top">
+                <h3 class="card__title">Digitalisasi SIP</h3>
+                <a class="btn btn--primary" href="https://sip-pt.id/" target="_blank" rel="noopener">
+                  Visit Site
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+
+              <p class="card__body">
+                I developed backend solutions for a large-scale Enterprise Resource Planning (ERP) system designed to
+                digitize inventory and supply chain logistics. My primary responsibility was engineering complex,
+                multi-stage approval workflows for Material Requests, Purchase Orders, and Delivery Orders, ensuring
+                seamless state transitions and data integrity.
+              </p>
+
+              <ul class="list">
+                <li class="is-check">Engineering complex approval workflows for Material Requests &amp; POs</li>
+                <li class="is-check">Optimizing database query performance for real-time dashboards</li>
+                <li class="is-check">Building asynchronous reporting modules for heavy data exports</li>
+                <li class="is-check">Implementing robust audit logging for compliance</li>
+              </ul>
+            </div>
           </article>
         </div>
       </div>
@@ -180,11 +290,15 @@
           <span class="section__num" aria-hidden="true">02 &middot;</span>
           <h2 class="section__title" id="experience-title">Experience</h2>
           <span class="section__rule" aria-hidden="true"></span>
+          <span class="section__path" aria-hidden="true">~/experience</span>
         </div>
 
         <div class="stack">
           <article class="panel quest">
-            <div><span class="level">Feb 2019 &ndash; Present</span></div>
+            <div>
+              <span class="commit" aria-hidden="true">c0ffe41</span>
+              <span class="level">Feb 2019 &ndash; Present</span>
+            </div>
             <div>
               <h3 class="quest__role">IT Functional Officer</h3>
               <p class="quest__org">Ministry of Communication and Digital Affairs, Republic of Indonesia</p>
@@ -198,7 +312,10 @@
           </article>
 
           <article class="panel quest">
-            <div><span class="level">2022 &ndash; 2024</span></div>
+            <div>
+              <span class="commit" aria-hidden="true">a91d2b7</span>
+              <span class="level">2022 &ndash; 2024</span>
+            </div>
             <div>
               <h3 class="quest__role">Back End Developer</h3>
               <p class="quest__org">Core Initiative Studio <span class="org-note">(Part-time)</span></p>
@@ -211,7 +328,10 @@
           </article>
 
           <article class="panel quest">
-            <div><span class="level">2016 &ndash; 2019</span></div>
+            <div>
+              <span class="commit" aria-hidden="true">7f3e0c9</span>
+              <span class="level">2016 &ndash; 2019</span>
+            </div>
             <div>
               <h3 class="quest__role">Full Stack Developer</h3>
               <p class="quest__org">Pusat Ilmu Komputer Universitas Indonesia</p>
@@ -225,7 +345,10 @@
           </article>
 
           <article class="panel quest">
-            <div><span class="level">2015 &ndash; 2016</span></div>
+            <div>
+              <span class="commit" aria-hidden="true">2b8ad14</span>
+              <span class="level">2015 &ndash; 2016</span>
+            </div>
             <div>
               <h3 class="quest__role">Full Stack Developer</h3>
               <p class="quest__org">Direktorat Sistem dan Teknologi Informasi, UI</p>
@@ -246,6 +369,7 @@
           <span class="section__num" aria-hidden="true">03 &middot;</span>
           <h2 class="section__title" id="skills-title">Skills &amp; Technologies</h2>
           <span class="section__rule" aria-hidden="true"></span>
+          <span class="section__path" aria-hidden="true">~/stack</span>
         </div>
 
         <ul class="skills">
@@ -255,7 +379,8 @@
           <li class="skill"><img src="assets/icons/react.svg" alt="" width="20" height="20" decoding="async" /> React</li>
           <li class="skill"><img src="assets/icons/vuejs.svg" alt="" width="20" height="20" decoding="async" /> Vue</li>
           <li class="skill"><img src="assets/icons/mysql.svg" alt="" width="20" height="20" decoding="async" /> MySQL</li>
-          <li class="skill"><img src="assets/icons/postgresql.svg" alt="" width="20" height="20" decoding="async" /> PostgreSQL</li>
+          <li class="skill"><img src="assets/icons/postgresql.svg" alt="" width="20" height="20"
+              decoding="async" /> PostgreSQL</li>
           <li class="skill"><img src="assets/icons/redis.svg" alt="" width="20" height="20" decoding="async" /> Redis</li>
           <li class="skill"><img src="assets/icons/docker.svg" alt="" width="20" height="20" decoding="async" /> Docker</li>
         </ul>
@@ -268,6 +393,7 @@
           <span class="section__num" aria-hidden="true">04 &middot;</span>
           <h2 class="section__title" id="education-title">Education</h2>
           <span class="section__rule" aria-hidden="true"></span>
+          <span class="section__path" aria-hidden="true">~/education</span>
         </div>
 
         <div class="panel edu">
@@ -283,13 +409,12 @@
     <footer class="footer">
       <div class="wrap">
         <p>&copy; <span id="year">2026</span> Agung Putra Pasaribu. All rights reserved.</p>
-        <p class="footer__coin">Insert coin to continue</p>
       </div>
     </footer>
 
   </main>
 
-  <script type="module" src="assets/js/starfield.js"></script>
+  <script type="module" src="assets/js/workspace.js"></script>
   <script type="module" src="assets/js/ui.js"></script>
 </body>
 
